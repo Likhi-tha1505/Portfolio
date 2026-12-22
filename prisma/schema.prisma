@@ -1,0 +1,193 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SiteProfile {
+  id           String   @id @default("default")
+  name         String
+  role         String
+  institution  String
+  tagline      String
+  storyLead    String
+  storyBody    String
+  portraitUrl  String
+  email        String
+  linkedinUrl  String
+  githubUrl    String
+  location     String
+  locationNote String
+  resumeUrl    String?
+  published    Boolean  @default(true)
+  updatedAt    DateTime @updatedAt
+}
+
+model Interest {
+  id          String  @id @default(cuid())
+  title       String
+  description String
+  icon        String  @default("auto_awesome")
+  sortOrder   Int     @default(0)
+  published   Boolean @default(true)
+}
+
+model Highlight {
+  id        String  @id @default(cuid())
+  title     String
+  subtitle  String
+  icon      String  @default("star")
+  sortOrder Int     @default(0)
+  published Boolean @default(true)
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  code         String
+  envLabel     String
+  status       String
+  title        String
+  shortLabel   String
+  overview     String
+  objectives   String[]
+  contribution String
+  technologies String[]
+  imageUrl     String
+  repoUrl      String?
+  demoUrl      String?
+  posX         Int      @default(400)
+  posY         Int      @default(270)
+  camX         Int      @default(0)
+  camY         Int      @default(0)
+  leftPct      String   @default("50%")
+  topPct       String   @default("50%")
+  sortOrder    Int      @default(0)
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  category    String
+  catLabel    String
+  description String
+  icon        String   @default("code")
+  links       String[]
+  deptLinks   String[]
+  x           Int      @default(400)
+  y           Int      @default(270)
+  leftPct     String   @default("50%")
+  topPct      String   @default("50%")
+  deptX       Int      @default(400)
+  deptY       Int      @default(270)
+  deptLeft    String   @default("50%")
+  deptTop     String   @default("50%")
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Education {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  isTimeline     Boolean  @default(true)
+  category       String
+  status         String
+  title          String
+  degree         String
+  specialization String
+  location       String
+  dates          String
+  description    String
+  documentsNote  String
+  documentUrl    String?
+  x              Int      @default(200)
+  y              Int      @default(250)
+  nodeLeft       String   @default("20%")
+  nodeTop        String   @default("50%")
+  sortOrder      Int      @default(0)
+  published      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Achievement {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  category     String
+  catLabel     String
+  title        String
+  org          String
+  year         String
+  role         String
+  badgeText    String?
+  description  String
+  contribution String
+  proofNote    String
+  proofUrl     String?
+  x            Int      @default(400)
+  y            Int      @default(270)
+  posLeft      String   @default("50%")
+  posTop       String   @default("50%")
+  sortOrder    Int      @default(0)
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Certification {
+  id            String   @id @default(cuid())
+  title         String
+  issuer        String
+  issueDate     String
+  credentialId  String?
+  credentialUrl String?
+  imageUrl      String?
+  description   String?
+  sortOrder     Int      @default(0)
+  published     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Experience {
+  id          String   @id @default(cuid())
+  title       String
+  organization String
+  roleType    String
+  duration    String
+  location    String?
+  description String
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  filename  String
+  url       String
+  mimeType  String
+  sizeBytes Int
+  kind      String   @default("image")
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

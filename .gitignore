@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env
+.env*.local
+public/uploads/*
+!public/uploads/.gitkeep
+coverage/
+stitch_likhitha.os_cosmic_portfolio/
+likhitha.os_*.html
+professional_studio_portrait_a953ae.png
